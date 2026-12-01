@@ -1,14 +1,44 @@
-![HARMONIA, dengan patung klasik menonjol di atas bingkai ungu](assets/harmonia-banner.png)
+![HARMONIA with a classical statue extending above a violet frame](assets/harmonia-banner.png)
 
-Harmonia adalah kerangka proyek untuk membantu AI membuat dan menilai desain. Struktur ini menyiapkan tempat untuk peran agent, metode kerja, referensi, dan evaluasi.
+Harmonia is an AI Design Intelligence Framework for understanding, planning, creating, refining, and evaluating interface designs. It helps an agent make decisions from product goals, user needs, existing systems, and observable evidence.
 
-| Folder | Isi yang direncanakan |
-| --- | --- |
-| `agents/` | Definisi peran agent, misalnya untuk menentukan arah visual atau meninjau desain. |
-| `skills/` | Panduan kerja yang dapat dipakai kembali, misalnya untuk hierarki visual, tata letak responsif, atau gerak antarmuka. Setiap skill Codex nantinya memiliki folder sendiri dengan `SKILL.md`. |
-| `references/` | Design system, pedoman merek, aturan aksesibilitas, dan referensi visual yang bisa dirujuk saat mengerjakan desain. |
-| `templates/` | Format siap isi untuk brief, peninjauan desain, dan serah terima ke pengembang. |
-| `examples/` | Contoh desain beserta konteks, alasan di balik keputusan, dan catatan revisi. |
-| `evals/` | Skenario uji dan rubrik untuk membandingkan hasil AI dengan dan tanpa panduan Harmonia. |
+## Purpose
 
-Folder masih berisi penanda agar strukturnya dapat disimpan di Git. Definisi agent, instruksi skill, dan bahan desain akan diisi saat cakupannya ditentukan.
+Interface generation often lacks a consistent connection between requirements, visual decisions, and verification. Harmonia makes that connection explicit. A conventional design system supplies a product's tokens and components. Harmonia supplies a decision workflow that can work with different product identities and design systems.
+
+**Modular internally, unified externally.** One skill routes to focused knowledge, applies scoped policies, respects project identity, and verifies results with appropriate evidence.
+
+## Repository
+
+```text
+agents/                     Future host-specific integration responsibility
+assets/harmonia-banner.png  Existing project identity
+docs/                       Architecture, rule standard, lifecycle, roadmap
+evals/                      Protocol, fixed cases, rubric, result contract
+examples/                   Annotated action-group comparison
+skills/harmonia/
+  SKILL.md                  Portable entry point and reference routing
+  references/               Core, foundations, composition, components,
+                            interaction/accessibility, patterns,
+                            visual profiles, validation
+```
+
+All operational guidance travels with `skills/harmonia`. Repository docs describe maintenance and architecture. References are loaded according to the affected work, without a custom runtime.
+
+## Use
+
+Copy the complete `skills/harmonia` folder into your host's supported skills directory. For a Codex project, place it at `.agents/skills/harmonia/` in the target repository. Preserve the bundled `references` directory. Invoke `$harmonia` with a concrete task, for example `Use $harmonia to improve this settings form while preserving the existing design system.` Automatic discovery depends on the host and matching task description.
+
+For hosts without skill discovery, provide `SKILL.md` and access to its relative references explicitly. This fallback uses manual instruction loading. It does not install a discovery mechanism.
+
+The workflow discovers context, selects references, establishes a strategy, executes, validates, refines, and delivers. Existing project tokens supply identity. Findings distinguish measured results, visual judgment, and missing evidence.
+
+## Current status
+
+Foundation phase. One skill, four sample policies, a profile exchange contract, and a manual evaluation protocol are implemented as documentation. There is no universal validator, profile resolver, benchmark result, or evidence of improved AI quality yet. Fonts, palette, radius, final policy philosophy, and licensing remain owner decisions. No license grant is declared by this repository.
+
+Read the [architecture](docs/architecture.md), [rule standard](docs/design-rule-standard.md), [skill lifecycle](docs/skill-lifecycle.md), [evaluation protocol](evals/README.md), and [roadmap](docs/roadmap.md).
+
+## Format references
+
+The portable package follows the required `SKILL.md` metadata and progressive resource loading conventions in the [Agent Skills specification](https://agentskills.io/specification). Codex discovery and invocation guidance is documented in [OpenAI's skills guide](https://developers.openai.com/codex/skills).
