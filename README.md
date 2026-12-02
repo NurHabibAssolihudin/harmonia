@@ -35,9 +35,11 @@ The workflow discovers context, selects references, establishes a strategy, exec
 
 ## Current status
 
-Foundation phase. One skill, four sample policies, a profile exchange contract, and a manual evaluation protocol are implemented as documentation. There is no universal validator, profile resolver, benchmark result, or evidence of improved AI quality yet. Fonts, palette, radius, final policy philosophy, and licensing remain owner decisions. No license grant is declared by this repository.
+Foundation phase. One skill, five policies, a profile exchange contract, and a manual evaluation protocol are implemented as documentation. There is no universal validator, profile resolver, benchmark result, or evidence of improved AI quality yet. Fonts, palette, radius, final policy philosophy, and licensing remain owner decisions. No license grant is declared by this repository.
 
 Read the [architecture](docs/architecture.md), [rule standard](docs/design-rule-standard.md), [skill lifecycle](docs/skill-lifecycle.md), [evaluation protocol](evals/README.md), and [roadmap](docs/roadmap.md).
+
+The spacing integration was owner-approved on December 2, 2026 under K-001 through K-007. Its [source and decision record](docs/sources.md) distinguishes article guidance, Harmonia interpretations, and evaluation limits. Behavioral evaluation remains pending.
 
 ## Format references
 
